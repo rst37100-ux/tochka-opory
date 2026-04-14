@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ТОЧКА ОПОРЫ — деревянная мебельная фурнитура и стильные предметы интерьера из натурального дерева. Купить на Wildberries и Ozon.">
+  <meta property="og:title" content="ТОЧКА ОПОРЫ — Мебельная фурнитура из дерева">
+  <meta property="og:description" content="Деревянные мебельные ручки, ножки, декор и сервировка. Доставка по всей России.">
+  <meta property="og:type" content="website">
+  <title>ТОЧКА ОПОРЫ — Мебельная фурнитура из натурального дерева</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              bg: '#F5F0EB',
+              card: '#FFFDF9',
+              wood: '#8B5E3C',
+              'wood-dark': '#6B4530',
+              green: '#2E5A3A',
+              text: '#2D2A26',
+              muted: '#7A7267',
+              border: '#E5DDD3',
+            },
+            wb: '#CB11AB',
+            'wb-hover': '#B00E96',
+            ozon: '#005BFF',
+            'ozon-hover': '#0050E0',
+          },
+          animation: {
+            'cta-pulse': 'cta-pulse 2.5s ease-in-out infinite',
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            'cta-pulse': {
+              '0%, 100%': { boxShadow: '0 4px 20px rgba(203, 17, 171, 0.25)' },
+              '50%': { boxShadow: '0 8px 35px rgba(203, 17, 171, 0.50)' }
+            },
+            'fadeInUp': {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Scroll-triggered animation base */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+    /* Remove tap highlight on mobile */
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    /* ── Motion Blur Scroll Effect ── */
+    #motion-blur-svg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .scroll-blur-target {
+      will-change: filter, transform;
+      transition:
+        filter 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .scroll-blur-target.is-blurring {
+      /* blur applied via JS inline style */
+    }
+  </style>
+</head>
+<body class="bg-brand-bg font-sans antialiased">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- Mobile-First контейнер (max 480px)         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-xl relative overflow-hidden scroll-blur-target" id="scroll-blur-container">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- Шаг 1: ШАПКА (Hero / Header)           -->
+    <!-- ═══════════════════════════════════════ -->
+    <header class="pt-10 pb-8 px-6 text-center" id="header">
+
+      <!-- Декоративный фон шапки -->
+      <div class="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-brand-wood/5 to-transparent pointer-events-none"></div>
+
+      <!-- Аватар / Логотип -->
+      <div class="relative mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-brand-wood to-brand-wood-dark flex items-center justify-center shadow-lg shadow-brand-wood/25 mb-5 ring-4 ring-white">
+        <!-- SVG иконка дерева -->
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-6m0 0c-2.5 0-4.5-1-6-3 1.5.5 3 .5 4-.5-2 0-4-1.5-5-4 1.5 1 3 1 4.5.5C7 7 6.5 4.5 7 2c1.5 2 3.5 3 5 3s3.5-1 5-3c.5 2.5 0 5-2.5 6 1.5.5 3 .5 4.5-.5-1 2.5-3 4-5 4 1 1 2.5 1 4 .5-1.5 2-3.5 3-6 3z"/>
+        </svg>
+      </div>
+
+      <!-- Заголовок — единственный h1 -->
+      <h1 class="relative text-2xl font-extrabold text-brand-text tracking-tight mb-2">
+        ТОЧКА ОПОРЫ
+      </h1>
+
+      <!-- Описание -->
+      <p class="relative text-sm text-brand-muted leading-relaxed max-w-xs mx-auto">
+        Деревянная мебельная фурнитура и стильные предметы интерьера из натурального дерева
+      </p>
+
+      <!-- Декоративный разделитель -->
+      <div class="relative flex items-center justify-center gap-3 mt-6">
+        <span class="h-px w-12 bg-brand-border"></span>
+        <span class="text-brand-wood text-xs">🌿</span>
+        <span class="h-px w-12 bg-brand-border"></span>
+      </div>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- Шаг 2: ГДЕ КУПИТЬ (Marketplace CTA)    -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="px-6 pb-6 animate-on-scroll" id="marketplace-buttons" aria-label="Где купить">
+
+      <h2 class="text-base font-bold text-brand-text mb-4 flex items-center gap-2">
+        <span>Где купить</span>
+        <span class="text-lg">🛒</span>
+      </h2>
+
+      <div class="flex flex-col gap-4">
+
+        <!-- ▸ Wildberries (ОСНОВНАЯ CTA — pulse-анимация) -->
+        <a href="https://www.wildberries.ru/seller/1390341?utm_source=linktree&utm_medium=website&utm_campaign=wb_traffic"
+           class="group relative flex items-center gap-4 w-full py-5 px-6 rounded-2xl
+                  bg-wb hover:bg-wb-hover text-white
+                  shadow-lg shadow-wb/30 hover:shadow-xl hover:shadow-wb/40
+                  hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+                  transition-all duration-200 ease-out animate-cta-pulse"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Перейти в магазин ТОЧКА ОПОРЫ на Wildberries"
+           id="btn-wildberries">
+
+          <!-- Логотип WB -->
+          <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-white/15 rounded-xl">
+            <svg class="w-6 h-6 fill-white" viewBox="0 0 192 192">
+              <path d="M28.8 67.2h18.2l11.5 57.7 14.4-57.7h15.4l14.4 57.7 11.5-57.7h18.2l-21.6 96h-15.4L80 108.5l-15.4 54.7H49.2L28.8 67.2zM144 67.2h21.6c10.8 0 18 7.2 18 18v7.2c0 7.2-3.6 12.6-9 15.4 7.2 2.8 12.6 9 12.6 18v7.2c0 12.6-8.2 19.8-19.8 19.8H144V67.2zm18 34.2c3.6 0 5.4-1.8 5.4-5.4V88c0-3.6-1.8-5.4-5.4-5.4h-1.8v18.8H162zm3.6 36c3.6 0 5.4-1.8 5.4-5.4v-9c0-3.6-2.8-5.4-6.2-5.4H162v19.8h3.6z"/>
+            </svg>
+          </span>
+
+          <!-- Текст -->
+          <span class="flex flex-col text-left flex-grow min-w-0">
+            <span class="text-sm font-medium opacity-80">Наш магазин на</span>
+            <span class="text-lg font-bold leading-tight">Wildberries</span>
+          </span>
+
+          <!-- Стрелка -->
+          <svg class="w-5 h-5 flex-shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- ▸ Ozon -->
+        <a href="https://www.ozon.ru/seller/tochka-opory-832655/?utm_source=linktree&utm_medium=website&utm_campaign=ozon_traffic"
+           class="group relative flex items-center gap-4 w-full py-5 px-6 rounded-2xl
+                  bg-ozon hover:bg-ozon-hover text-white
+                  shadow-lg shadow-ozon/30 hover:shadow-xl hover:shadow-ozon/40
+                  hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+                  transition-all duration-200 ease-out"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Перейти в магазин ТОЧКА ОПОРЫ на Ozon"
+           id="btn-ozon">
+
+          <!-- Логотип Ozon -->
+          <span class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-white/15 rounded-xl">
+            <svg class="w-6 h-6 fill-white" viewBox="0 0 24 24">
+              <path d="M12 4C7.58 4 4 7.58 4 12s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 13.5c-3.04 0-5.5-2.46-5.5-5.5S8.96 6.5 12 6.5s5.5 2.46 5.5 5.5-2.46 5.5-5.5 5.5zm0-9a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/>
+            </svg>
+          </span>
+
+          <!-- Текст -->
+          <span class="flex flex-col text-left flex-grow min-w-0">
+            <span class="text-sm font-medium opacity-80">Наш магазин на</span>
+            <span class="text-lg font-bold leading-tight">Ozon</span>
+          </span>
+
+          <!-- Стрелка -->
+          <svg class="w-5 h-5 flex-shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- Шаг 3: ПОПУЛЯРНЫЕ КАТЕГОРИИ            -->
+    <!-- ═══════════════════════════════════════ -->
+    <section class="px-6 pb-6 animate-on-scroll" id="categories" aria-label="Популярные категории">
+
+      <h2 class="text-base font-bold text-brand-text mb-4 flex items-center gap-2">
+        <span>Популярные категории</span>
+        <span class="text-lg">🪵</span>
+      </h2>
+
+      <div class="flex flex-col gap-3">
+
+        <!-- Деревянные мебельные ручки -->
+        <a href="https://www.wildberries.ru/seller/1390341?sort=popular&page=1&xsubject=4263&utm_source=linktree&utm_medium=website&utm_campaign=wb_traffic"
+           class="flex items-center gap-4 w-full py-4 px-5 rounded-xl
+                  bg-brand-card border border-brand-border
+                  hover:border-brand-wood/40 hover:shadow-md hover:-translate-y-0.5
+                  active:scale-[0.98] transition-all duration-200"
+           aria-label="Категория: Деревянные мебельные ручки"
+           id="cat-handles">
+          <span class="flex items-center justify-center w-10 h-10 bg-brand-wood/10 rounded-xl text-xl">🔘</span>
+          <span class="text-sm font-semibold text-brand-text flex-grow">Деревянные мебельные ручки</span>
+          <svg class="w-4 h-4 flex-shrink-0 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Точеные ножки для мебели -->
+        <a href="https://www.wildberries.ru/seller/1390341?sort=popular&page=1&xsubject=7354&utm_source=linktree&utm_medium=website&utm_campaign=wb_traffic"
+           class="flex items-center gap-4 w-full py-4 px-5 rounded-xl
+                  bg-brand-card border border-brand-border
+                  hover:border-brand-wood/40 hover:shadow-md hover:-translate-y-0.5
+                  active:scale-[0.98] transition-all duration-200"
+           aria-label="Категория: Точеные ножки для мебели"
+           id="cat-legs">
+          <span class="flex items-center justify-center w-10 h-10 bg-brand-wood/10 rounded-xl text-xl">🦿</span>
+          <span class="text-sm font-semibold text-brand-text flex-grow">Точеные ножки для мебели</span>
+          <svg class="w-4 h-4 flex-shrink-0 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <!-- Палочка деревянная -->
+        <a href="https://www.wildberries.ru/seller/1390341?sort=popular&page=1&xsubject=7375%3B2557%3B7233&utm_source=linktree&utm_medium=website&utm_campaign=wb_traffic"
+           class="flex items-center gap-4 w-full py-4 px-5 rounded-xl
+                  bg-brand-card border border-brand-border
+                  hover:border-brand-wood/40 hover:shadow-md hover:-translate-y-0.5
+                  active:scale-[0.98] transition-all duration-200"
+           aria-label="Категория: Палочка деревянная"
+           id="cat-sticks">
+          <span class="flex items-center justify-center w-10 h-10 bg-brand-wood/10 rounded-xl text-xl">🥢</span>
+          <span class="text-sm font-semibold text-brand-text flex-grow">Палочка деревянная</span>
+          <svg class="w-4 h-4 flex-shrink-0 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- ФУТЕР                                   -->
+    <!-- ═══════════════════════════════════════ -->
+    <footer class="px-6 py-6 border-t border-brand-border text-center" id="footer">
+      <p class="text-xs text-brand-muted">© 2025 ТОЧКА ОПОРЫ. Все права защищены.</p>
+      <p class="text-[10px] text-brand-muted/50 mt-1">Сделано с 🤎 из натурального дерева</p>
+    </footer>
+
+  </div><!-- /max-w-md -->
+
+
+  <!-- SVG-фильтр для Motion Blur (физически корректное размытие по оси Y) -->
+  <svg id="motion-blur-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="motion-blur-filter" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="linearRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0 0" result="blur" id="mb-gaussian"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- JavaScript: Scroll-анимации + Motion Blur  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // ── 1. Intersection Observer (fade-in секций) ──────────────────────
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+      const animatedElements = document.querySelectorAll('.animate-on-scroll');
+      animatedElements.forEach(function(el) { observer.observe(el); });
+
+
+      // ── 2. Motion Blur Effect ──────────────────────────────────────────
+      const blurTarget   = document.getElementById('scroll-blur-container');
+      const gaussianBlur = document.getElementById('mb-gaussian');
+
+      const MAX_BLUR      = 12;   // макс. размытие (px) по вертикали
+      const MAX_SKEW      = 2.5;  // макс. наклон (deg)
+      const MAX_TRANSLATE = 4;    // макс. смещение контента (px)
+      const VELOCITY_CAP  = 60;   // скорость (px/frame), при которой достигается максимум
+      const LERP_SPEED    = 0.14; // скорость плавного возврата к нулю
+
+      let lastScrollY   = window.scrollY;
+      let currentBlur   = 0;
+      let currentSkew   = 0;
+      let currentTransY = 0;
+      let rafId         = null;
+      let isScrolling   = false;
+      let stopTimer     = null;
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function applyBlur(blurY, skewDeg, transY) {
+        // SVG feGaussianBlur — размытие только по оси Y
+        gaussianBlur.setAttribute('stdDeviation', '0 ' + blurY.toFixed(2));
+        blurTarget.style.filter = blurY > 0.1
+          ? 'url(#motion-blur-filter)'
+          : 'none';
+
+        // Лёгкое вертикальное смещение и перспективный скос
+        blurTarget.style.transform = blurY > 0.05
+          ? 'skewY(' + (-skewDeg).toFixed(3) + 'deg) translateY(' + (-transY).toFixed(2) + 'px)'
+          : '';
+      }
+
+      function animateFrame() {
+        // Рассчитываем скорость скролла
+        const scrollY    = window.scrollY;
+        const velocity   = scrollY - lastScrollY;  // отрицательное = скролл вверх
+        lastScrollY      = scrollY;
+
+        const absVelocity = Math.abs(velocity);
+        const t = easeOut(clamp(absVelocity / VELOCITY_CAP, 0, 1));
+
+        const targetBlur   = isScrolling ? MAX_BLUR   * t : 0;
+        const targetSkew   = isScrolling ? MAX_SKEW   * t * Math.sign(velocity) : 0;
+        const targetTransY = isScrolling ? MAX_TRANSLATE * t * Math.sign(velocity) : 0;
+
+        currentBlur   = lerp(currentBlur,   targetBlur,   isScrolling ? 0.55 : LERP_SPEED);
+        currentSkew   = lerp(currentSkew,   targetSkew,   isScrolling ? 0.55 : LERP_SPEED);
+        currentTransY = lerp(currentTransY, targetTransY, isScrolling ? 0.55 : LERP_SPEED);
+
+        applyBlur(currentBlur, currentSkew, currentTransY);
+
+        // Продолжаем анимацию пока эффект не «вернётся к нулю»
+        if (isScrolling || currentBlur > 0.05) {
+          rafId = requestAnimationFrame(animateFrame);
+        } else {
+          applyBlur(0, 0, 0);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener('scroll', function() {
+        isScrolling = true;
+
+        // Сбрасываем таймер остановки
+        clearTimeout(stopTimer);
+        stopTimer = setTimeout(function() {
+          isScrolling = false;
+        }, 80);
+
+        if (!rafId) {
+          lastScrollY = window.scrollY;
+          rafId = requestAnimationFrame(animateFrame);
+        }
+      }, { passive: true });
+
+    });
+  </script>
+
+</body>
+</html>
